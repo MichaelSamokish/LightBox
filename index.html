@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        try {
+          const theme = localStorage.getItem('lightbox.theme')
+          document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark'
+
+          const locale = localStorage.getItem('lightbox.locale')
+          document.documentElement.lang =
+            locale === 'en' || locale === 'ru'
+              ? locale
+              : navigator.language.toLowerCase().startsWith('ru')
+                ? 'ru'
+                : 'en'
+        } catch {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+    <title>Light Box</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
